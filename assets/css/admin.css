@@ -1,0 +1,281 @@
+/**
+ * Gravity Forms Popup Admin Styles
+ */
+
+/* Popup Modal */
+.gfpopup-modal {
+	display: none;
+	position: fixed;
+	z-index: 9999;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	background-color: rgba(0, 0, 0, 0.5);
+	animation: fadeIn 0.3s ease-in;
+}
+
+.gfpopup-modal.active {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+/* Modal Content */
+.gfpopup-modal-content {
+	background-color: #fff;
+	border-radius: 8px;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+	max-width: 600px;
+	width: 90%;
+	max-height: 80vh;
+	overflow-y: auto;
+	position: relative;
+	animation: slideUp 0.3s ease-out;
+}
+
+/* Modal Header */
+.gfpopup-modal-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 20px;
+	border-bottom: 1px solid #e5e5e5;
+	background: #f9f9f9;
+}
+
+.gfpopup-modal-header h2 {
+	margin: 0;
+	font-size: 18px;
+	color: #333;
+}
+
+.gfpopup-modal-close {
+	background: none;
+	border: none;
+	font-size: 28px;
+	color: #666;
+	cursor: pointer;
+	padding: 0;
+	width: 32px;
+	height: 32px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 4px;
+	transition: all 0.2s ease;
+}
+
+.gfpopup-modal-close:hover {
+	background-color: #f0f0f0;
+	color: #333;
+}
+
+/* Modal Body */
+.gfpopup-modal-body {
+	padding: 20px;
+}
+
+.gfpopup-modal-body h3 {
+	margin-top: 0;
+	margin-bottom: 15px;
+	color: #333;
+	font-size: 16px;
+}
+
+/* Form Selection */
+.gfpopup-form-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.gfpopup-form-list li {
+	padding: 12px;
+	margin-bottom: 10px;
+	background: #f9f9f9;
+	border: 1px solid #e5e5e5;
+	border-radius: 4px;
+	cursor: pointer;
+	transition: all 0.2s ease;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.gfpopup-form-list li:hover {
+	background: #f0f0f0;
+	border-color: #0073aa;
+}
+
+.gfpopup-form-list li.active {
+	background: #0073aa;
+	border-color: #0073aa;
+	color: #fff;
+}
+
+.gfpopup-form-item-info {
+	flex: 1;
+}
+
+.gfpopup-form-item-title {
+	font-weight: 600;
+	margin-bottom: 4px;
+}
+
+.gfpopup-form-item-id {
+	font-size: 12px;
+	opacity: 0.7;
+}
+
+.gfpopup-form-list li.active .gfpopup-form-item-id {
+	opacity: 0.8;
+}
+
+/* Form Preview */
+.gfpopup-form-preview {
+	background: #f9f9f9;
+	padding: 15px;
+	border-radius: 4px;
+	margin-top: 15px;
+	border: 1px solid #e5e5e5;
+}
+
+.gfpopup-form-preview .gform_wrapper {
+	background: #fff;
+}
+
+/* Modal Footer */
+.gfpopup-modal-footer {
+	padding: 20px;
+	border-top: 1px solid #e5e5e5;
+	background: #f9f9f9;
+	display: flex;
+	justify-content: flex-end;
+	gap: 10px;
+}
+
+.gfpopup-modal-footer .button {
+	margin: 0;
+}
+
+/* Buttons */
+.button.gfpopup-insert-form-btn,
+#gfpopup-insert-form-btn {
+	background-color: #0073aa;
+	border-color: #005a87;
+	color: #fff;
+}
+
+.button.gfpopup-insert-form-btn:hover,
+#gfpopup-insert-form-btn:hover {
+	background-color: #005a87;
+	border-color: #004a6f;
+	color: #fff;
+}
+
+.button.gfpopup-preview-form {
+	padding: 5px 10px;
+	height: auto;
+	font-size: 12px;
+}
+
+/* Loading Spinner */
+.gfpopup-spinner {
+	display: inline-block;
+	width: 20px;
+	height: 20px;
+	border: 3px solid rgba(0, 0, 0, 0.1);
+	border-radius: 50%;
+	border-top: 3px solid #0073aa;
+	animation: spin 1s linear infinite;
+	margin-right: 10px;
+}
+
+/* Settings Container */
+.gfpopup-settings-container {
+	background: #fff;
+	padding: 20px;
+	border: 1px solid #e5e5e5;
+	border-radius: 4px;
+	margin-top: 20px;
+}
+
+.gfpopup-forms-list {
+	margin-top: 30px;
+}
+
+.gfpopup-forms-list table {
+	margin-top: 10px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes slideUp {
+	from {
+		transform: translateY(50px);
+		opacity: 0;
+	}
+	to {
+		transform: translateY(0);
+		opacity: 1;
+	}
+}
+
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* Error Messages */
+.gfpopup-error {
+	color: #d32f2f;
+	background: #ffebee;
+	padding: 12px;
+	border-radius: 4px;
+	margin-bottom: 15px;
+	border-left: 4px solid #d32f2f;
+}
+
+.gfpopup-success {
+	color: #388e3c;
+	background: #e8f5e9;
+	padding: 12px;
+	border-radius: 4px;
+	margin-bottom: 15px;
+	border-left: 4px solid #388e3c;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+	.gfpopup-modal-content {
+		width: 95%;
+		max-height: 90vh;
+	}
+
+	.gfpopup-modal-header {
+		padding: 15px;
+	}
+
+	.gfpopup-modal-body {
+		padding: 15px;
+	}
+
+	.gfpopup-modal-footer {
+		padding: 15px;
+		flex-direction: column;
+	}
+
+	.gfpopup-modal-footer .button {
+		width: 100%;
+	}
+}
