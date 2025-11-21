@@ -250,29 +250,64 @@ GFPopup.insertForm();
 
 ## Troubleshooting
 
-### Forms Not Appearing
+**First**, verify these basics:
+- Is the **Gravity Forms Popup** plugin activated?
+- Is the **Gravity Forms** plugin installed and activated?
+- Do you have at least one **form created** in Gravity Forms?
+- Are you logged in as an **Admin** user?
 
-1. Ensure Gravity Forms is installed and activated
-2. Create forms in Gravity Forms before using this plugin
-3. Check that your user has the required capability (default: manage_options)
+**Looking for the buttons/popup?**
+- **Admin bar** (top of page) - Should show "Insert Form" button
+- **GF Popup settings** - Left sidebar menu
+- **Post/Page editor** - Right side metabox
+- **Dashboard widget** - When using helper functions
 
-### Modal Not Opening
+**Common issues:**
+- No menu in sidebar → Check plugin activation
+- No metabox → Click "Screen Options" top-right, enable "Insert Gravity Form"
+- No forms showing → Create a form in Gravity Forms first
+- JavaScript errors → Check browser console (F12)
 
-1. Check browser console for JavaScript errors
-2. Ensure jQuery is loaded
-3. Verify plugin assets are being enqueued
+For comprehensive troubleshooting, see [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-### Form Not Inserting
+### Quick Diagnostic
 
-1. Verify you're using a supported editor (Block Editor, Classic Editor, or textarea)
-2. Check browser console for AJAX errors
-3. Ensure the form ID is valid
+Add this to your theme's `functions.php` temporarily:
+```php
+// Verify plugin is loaded
+if (class_exists('Gravity_Forms_Popup')) {
+    echo 'GFPopup Plugin: OK';
+} else {
+    echo 'GFPopup Plugin: NOT LOADED';
+}
+
+// Check Gravity Forms
+if (class_exists('GFForms')) {
+    echo ' | Gravity Forms: OK';
+} else {
+    echo ' | Gravity Forms: NOT INSTALLED';
+}
+
+// Check forms
+if (function_exists('gfpopup_get_forms_with_metadata')) {
+    $forms = gfpopup_get_forms_with_metadata();
+    echo ' | Forms: ' . count($forms);
+} else {
+    echo ' | Helper functions: NOT LOADED';
+}
+```
+
+Or use the built-in diagnostic file:
+1. Add to `functions.php`: `require_once( WP_CONTENT_DIR . '/plugins/gravity-forms-popup/diagnostic.php' );`
+2. Go to admin dashboard
+3. Look for "GFPopup Diagnostics" notice
 
 ## Support & Documentation
 
-For detailed documentation on all available hooks and filters, see [HOOKS.md](HOOKS.md).
-
-For Gravity Forms documentation, visit: https://docs.gravityforms.com/
+- **Comprehensive Troubleshooting Guide:** [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
+- **Detailed Hooks Reference:** [HOOKS.md](HOOKS.md)
+- **Usage Examples:** [USAGE_GUIDE.md](USAGE_GUIDE.md)
+- **Gravity Forms Docs:** https://docs.gravityforms.com/
 
 ## License
 
