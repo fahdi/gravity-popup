@@ -9,7 +9,10 @@ A powerful WordPress plugin that allows you to insert Gravity Forms into your co
 - **Multiple Editor Support**: Works with the Block Editor (Gutenberg), Classic Editor, and standard textareas
 - **Admin Settings Page**: Dedicated settings page to manage and preview all available forms
 - **Post Type Support**: Add form insertion functionality to any post type (posts, pages, custom post types)
-- **Extensible Hooks**: Comprehensive WordPress hooks for customization and extension
+- **Admin Bar Integration**: Quick access button in the WordPress admin bar to insert forms from anywhere
+- **Helper Functions**: Global PHP functions to display buttons and forms anywhere in WordPress
+- **Shortcodes**: Use `[gfpopup_button]` and `[gfpopup_form]` shortcodes
+- **Extensible Hooks**: Comprehensive WordPress hooks (20+) for customization and extension
 - **Security**: Built-in nonce verification and capability checks
 - **Responsive Design**: Mobile-friendly popup interface
 - **Performance**: Lightweight implementation with minimal dependencies
@@ -51,9 +54,32 @@ The plugin automatically creates a shortcode block in the Block Editor and inser
 
 The plugin uses the TinyMCE editor API to insert the form shortcode directly into the content.
 
+## Quick Start: Helper Functions
+
+Display a button that opens a form popup anywhere:
+
+```php
+<?php gfpopup_button(1, 'Click to Apply'); ?>
+```
+
+Render a form directly without the popup:
+
+```php
+<?php gfpopup_render_form(1); ?>
+```
+
+Use shortcodes in your content:
+
+```
+[gfpopup_button id="1" text="Contact Us"]
+[gfpopup_form id="2" title="true"]
+```
+
+See [USAGE_GUIDE.md](USAGE_GUIDE.md) for comprehensive examples and use cases.
+
 ## Available Hooks
 
-The plugin provides comprehensive hooks for developers to extend functionality. See [HOOKS.md](HOOKS.md) for a complete reference of all available hooks.
+The plugin provides comprehensive hooks for developers to extend functionality. See [HOOKS.md](HOOKS.md) for a complete reference of all available hooks (20+).
 
 ### Common Hook Examples
 
@@ -100,16 +126,20 @@ $(document).on('gfpopup_form_inserted', function(event, data) {
 gravity-forms-popup/
 ├── gravity-forms-popup.php          # Main plugin file
 ├── README.md                         # This file
-├── HOOKS.md                          # Hooks documentation
+├── USAGE_GUIDE.md                    # Comprehensive usage examples
+├── HOOKS.md                          # Complete hooks documentation
+├── .gitignore                        # Git ignore file
 ├── includes/
 │   ├── class-gravity-forms-popup.php # Main plugin class
-│   ├── class-admin.php              # Admin functionality class
-│   └── class-ajax-handler.php       # AJAX handler class
+│   ├── class-admin.php              # Admin functionality & admin bar
+│   ├── class-ajax-handler.php       # AJAX handler class
+│   ├── class-helpers.php            # Helper functions
+│   └── class-shortcodes.php         # Shortcode handlers
 └── assets/
     ├── css/
-    │   └── admin.css                # Admin styles
+    │   └── admin.css                # Admin styles (popup, buttons)
     └── js/
-        └── admin.js                 # Admin JavaScript
+        └── admin.js                 # Admin JavaScript (modal, events)
 ```
 
 ## Architecture Overview

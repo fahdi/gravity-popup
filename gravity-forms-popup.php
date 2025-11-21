@@ -31,6 +31,8 @@ define( 'GFPOPUP_PLUGIN_FILE', __FILE__ );
 require_once GFPOPUP_PLUGIN_DIR . 'includes/class-gravity-forms-popup.php';
 require_once GFPOPUP_PLUGIN_DIR . 'includes/class-admin.php';
 require_once GFPOPUP_PLUGIN_DIR . 'includes/class-ajax-handler.php';
+require_once GFPOPUP_PLUGIN_DIR . 'includes/class-helpers.php';
+require_once GFPOPUP_PLUGIN_DIR . 'includes/class-shortcodes.php';
 
 /**
  * Initialize the plugin
@@ -50,6 +52,9 @@ function gravity_forms_popup_init() {
 
 	// Initialize the AJAX handler
 	Gravity_Forms_Popup_AJAX_Handler::get_instance();
+
+	// Initialize shortcodes
+	Gravity_Forms_Popup_Shortcodes::get_instance();
 }
 add_action( 'plugins_loaded', 'gravity_forms_popup_init' );
 

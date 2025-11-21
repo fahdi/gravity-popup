@@ -53,6 +53,9 @@ class Gravity_Forms_Popup_Admin {
 		// Add metabox for post types
 		add_action( 'add_meta_boxes', array( $this, 'add_metabox' ) );
 
+		// Add admin bar menu
+		add_action( 'admin_bar_menu', array( $this, 'add_admin_bar_menu' ), 999 );
+
 		// Custom admin hooks
 		do_action( 'gfpopup_admin_init' );
 	}
@@ -151,8 +154,20 @@ class Gravity_Forms_Popup_Admin {
 	 * @param string $hook_suffix The current admin page hook
 	 */
 	public function enqueue_admin_assets( $hook_suffix ) {
-		// Only load on our plugin pages
-		if ( strpos( $hook_suffix, 'gfpopup' ) === false ) {
+		// Check if the user can access the plugin
+		$capability = apply_filters( 'gfpopup_capability', 'manage_options' );
+		if ( ! current_user_can( $capability ) ) {
+			return;
+		}
+
+		// Load on plugin pages, post/page editors, and pages with buttons by default
+		$is_plugin_page = strpos( $hook_suffix, 'gfpopup' ) !== false;
+		$is_post_editor = strpos( $hook_suffix, 'post' ) !== false;
+
+		// Check if we should load on this page (allows filtering for custom pages)
+		$should_load = apply_filters( 'gfpopup_enqueue_on_page', $is_plugin_page || $is_post_editor, $hook_suffix );
+
+		if ( ! $should_load ) {
 			return;
 		}
 
@@ -227,5 +242,76 @@ class Gravity_Forms_Popup_Admin {
 		<?php
 
 		do_action( 'gfpopup_metabox_after' );
+	}
+
+	/**
+	 * Add admin bar menu
+	 *
+	 * @param WP_Admin_Bar $admin_bar The WP_Admin_Bar instance
+	 */
+	public function add_admin_bar_menu( $admin_bar ) {
+		$capability = apply_filters( 'gfpopup_admin_bar_capability', 'manage_options' );
+
+		if ( ! current_user_can( $capability ) ) {
+			return;
+		}
+
+		$show_in_admin_bar = apply_filters( 'gfpopup_show_in_admin_bar', true );
+
+		if ( ! $show_in_admin_bar ) {
+			return;
+		}
+
+		// Add main node
+		$admin_bar->add_node(
+			array(
+				'id' => 'gfpopup-admin-bar',
+				'title' => __( 'Insert Form', 'gravity-forms-popup' ),
+				'href' => '#',
+				'meta' => array(
+					'class' => 'gfpopup-admin-bar-item',
+					'onclick' => "GFPopup.openModal(); return false;",
+				),
+			)
+		);
+
+		// Get forms and add as submenu items
+		$forms = Gravity_Forms_Popup::get_forms();
+
+		if ( ! empty( $forms ) ) {
+			$admin_bar->add_node(
+				array(
+					'id' => 'gfpopup-admin-bar-divider',
+					'parent' => 'gfpopup-admin-bar',
+					'title' => __( 'Forms', 'gravity-forms-popup' ),
+					'meta' => array( 'class' => 'gfpopup-admin-bar-divider' ),
+				)
+			);
+
+			foreach ( $forms as $form_id => $form_title ) {
+				$admin_bar->add_node(
+					array(
+						'id' => 'gfpopup-admin-bar-form-' . intval( $form_id ),
+						'parent' => 'gfpopup-admin-bar',
+						'title' => esc_html( $form_title ),
+						'href' => '#',
+						'meta' => array(
+							'onclick' => 'GFPopup.selectForm(' . intval( $form_id ) . '); GFPopup.openModal(); return false;',
+						),
+					)
+				);
+			}
+		}
+
+		$admin_bar->add_node(
+			array(
+				'id' => 'gfpopup-admin-bar-settings',
+				'parent' => 'gfpopup-admin-bar',
+				'title' => __( 'Settings', 'gravity-forms-popup' ),
+				'href' => admin_url( 'admin.php?page=gfpopup-settings' ),
+			)
+		);
+
+		do_action( 'gfpopup_admin_bar_menu', $admin_bar );
 	}
 }

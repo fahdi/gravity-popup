@@ -69,6 +69,16 @@
 				self.openModal();
 			});
 
+			// Load form buttons (created with gfpopup_button helper)
+			$(document).on('click', '.gfpopup-load-form-btn', function(e) {
+				e.preventDefault();
+				const formId = $(this).data('form-id');
+				if (formId) {
+					self.selectForm(formId);
+					self.openModal();
+				}
+			});
+
 			// Close modal
 			$(document).on('click', '#gfpopup-modal-close, #gfpopup-modal-cancel', function(e) {
 				e.preventDefault();
